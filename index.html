@@ -269,7 +269,7 @@ MatchGame.init();
 // Friend games use HTTPS only. No WebRTC, STUN, camera or microphone is required.
 window.NetGame=(()=>{
  let active=false,s=null,seat=0,room='',session=null,generation=0,timer=null,online=false,peerOnline=true,lastSeq=-1,lastHit='',flightId='',pendingShot=null,sending=false,finishShown=false,lastSuccess=0;
- const apiRoot=['gosleep2018.github.io','op2020.com','www.op2020.com','play.op2020.com'].includes(location.hostname)?'https://api.op2020.com':'';
+ const apiRoot=['gosleep2018.github.io','op2020.com','dart.op2020.com','www.op2020.com','play.op2020.com'].includes(location.hostname)?'https://api.op2020.com':'';
  const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const badge=document.createElement('div');badge.id='networkStatus';badge.className='network-status';badge.setAttribute('role','status');badge.hidden=true;$('.board-wrap').append(badge);
  const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
